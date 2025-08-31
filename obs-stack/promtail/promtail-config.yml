@@ -1,0 +1,41 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: test-service-file
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: test-service
+          __path__: /var/log/test-service/*.log
+    pipeline_stages:
+      - json:
+          expressions:
+            timestamp: timestamp
+            level: level
+            traceId: traceId
+            spanId: spanId
+            message: message
+      - labels:
+          level:
+      - timestamp:
+          source: timestamp
+          format: "2006-01-02T15:04:05.000Z0700"
+      - replace:
+          expression: "(.*)"
+          source: traceId
+          replace: "$1"
+      - output:
+          source: message
+      - labeldrop:
+          - timestamp
+          - spanId
+      - labels:
+          __trace_id__: traceId

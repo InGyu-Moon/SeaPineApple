@@ -1,0 +1,20 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'obs-starter'
+
+dependencies {
+    // Actuator + Micrometer (Prometheus)
+    api "org.springframework.boot:spring-boot-starter-actuator"
+    api "io.micrometer:micrometer-registry-prometheus"
+
+    // Tracing (Micrometer ↔ OpenTelemetry Exporter)
+    api "io.micrometer:micrometer-tracing-bridge-otel"
+    api "io.opentelemetry:opentelemetry-exporter-otlp"
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+}

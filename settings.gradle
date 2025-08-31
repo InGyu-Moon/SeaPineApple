@@ -1,0 +1,4 @@
+rootProject.name = 'pineapple'
+
+include 'modules:obs-starter',
+        'modules:test-service'

@@ -1,0 +1,25 @@
+apiVersion: 1
+
+datasources:
+  - uid: prom
+    name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+
+  - uid: loki
+    name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+
+  - uid: tempo
+    name: Tempo
+    type: tempo
+    access: proxy
+    url: http://tempo:3200          # ← 여기!
+    jsonData:
+      httpMethod: GET
+      serviceMap:
+        datasourceUid: prom         # 위에서 지정한 Prometheus uid와 일치

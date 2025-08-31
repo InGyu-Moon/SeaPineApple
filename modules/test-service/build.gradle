@@ -1,0 +1,16 @@
+plugins {
+    id 'org.springframework.boot'
+    id 'java'
+}
+
+description = 'test-service'
+
+dependencies {
+    implementation project(':modules:obs-starter')       // 공통 관측성 starter
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
