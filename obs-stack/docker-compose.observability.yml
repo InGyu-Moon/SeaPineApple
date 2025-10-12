@@ -30,7 +30,10 @@ services:
     volumes:
       - ./promtail/promtail-config.yml:/etc/promtail/config.yml:ro
       # ↓ 이 경로에 실제 로그 파일이 있어야 함(없으면 제거하거나 맞춰줘)
-      - /var/log/test-service/:/var/log/test-service/:ro
+      - C:\Users\user\Desktop\project\project\pineapple\logs:/logs:ro
+#      - ./logs:/logs:ro            # ← 로컬 ./logs 를 컨테이너 /logs 로
+#      - /var/log/test-service/:/var/log/test-service/:ro
+#      - /var/log:/var/log:ro           # ← 중요: /var/log/*/*.log 접근
     networks: [ obs-net ]
     depends_on: [ loki ]
 

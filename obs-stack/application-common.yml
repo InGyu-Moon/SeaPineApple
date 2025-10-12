@@ -18,6 +18,8 @@ management:
             requests: true
 
 logging:
+  file:
+    name: ./logs/${spring.application.name}/app.log
   pattern:
     console: >
       {

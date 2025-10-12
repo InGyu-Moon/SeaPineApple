@@ -13,29 +13,49 @@ scrape_configs:
     static_configs:
       - targets: [localhost]
         labels:
-          job: test-service
-          __path__: /var/log/test-service/*.log
+          job: spring
+          env: dev
+          __path__: /logs/*/*.log
+#          job: test-service
+#          __path__: /var/log/test-service/*.log
+#          __path__: /var/log/*/*.log        # ← 서비스 추가되어도 자동 포함
+#          __path__: /logs/*/*.log
+    # 경로에서 서비스명(app) 라벨 추출
+    relabel_configs:
+      - source_labels: [ __path__ ]
+        regex: /var/log/([^/]+)/.*\.log
+        target_label: app
+#    pipeline_stages:
+#      - json:
+#          expressions:
+#            timestamp: timestamp
+#            level: level
+#            traceId: traceId
+#            spanId: spanId
+#            message: message
+#      - labels:
+#          level:
+#      - timestamp:
+#          source: timestamp
+#          format: "2006-01-02T15:04:05.000Z0700"
+#      - replace:
+#          expression: "(.*)"
+#          source: traceId
+#          replace: "$1"
+#      - output:
+#          source: message
+#      - labeldrop:
+#          - timestamp
+#          - spanId
+#      - labels:
+#          __trace_id__: traceId
     pipeline_stages:
-      - json:
-          expressions:
-            timestamp: timestamp
-            level: level
-            traceId: traceId
-            spanId: spanId
-            message: message
-      - labels:
-          level:
-      - timestamp:
-          source: timestamp
-          format: "2006-01-02T15:04:05.000Z0700"
-      - replace:
-          expression: "(.*)"
-          source: traceId
-          replace: "$1"
       - output:
-          source: message
-      - labeldrop:
-          - timestamp
-          - spanId
+          source: message  # 라인 전체 저장
+      # 로그 라인에 'traceId=...'가 있으면 뽑아 라벨로 추가
+      - regex:
+          expression: '.*traceId=([A-Za-z0-9\-]+).*'
       - labels:
-          __trace_id__: traceId
+          __trace_id__: 'regex_1'
+      - labeldrop:
+          - regex_1
